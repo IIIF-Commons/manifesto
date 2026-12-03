@@ -145,7 +145,10 @@ export class Sequence extends ManifestResource {
     let index: number;
 
     if (pagingEnabled) {
-      const indices: number[] = this.getPagedIndices(canvasIndex);
+      const indices: number[] = this.getPagedIndices(
+        canvasIndex,
+        pagingEnabled
+      );
 
       const viewingDirection: ViewingDirection | null =
         this.getViewingDirection();
@@ -201,7 +204,7 @@ export class Sequence extends ManifestResource {
     let index: number;
 
     if (pagingEnabled) {
-      const indices = this.getPagedIndices(canvasIndex);
+      const indices = this.getPagedIndices(canvasIndex, pagingEnabled);
 
       const viewingDirection: ViewingDirection | null =
         this.getViewingDirection();
