@@ -28,5 +28,23 @@ describe('#presentation2Paging', function() {
             enabled.should.equal(true);
         });
     });
-    
+
+    describe('#getNextPageIndex', function() {
+        it('skips to the canvas after the current spread', function () {
+            var sequence = manifest.getSequenceByIndex(0);
+            sequence.getNextPageIndex(0, true).should.equal(1);
+            sequence.getNextPageIndex(1, true).should.equal(3);
+            sequence.getNextPageIndex(2, true).should.equal(3);
+        });
+    });
+
+    describe('#getPrevPageIndex', function() {
+        it('skips to the canvas before the current spread', function () {
+            var sequence = manifest.getSequenceByIndex(0);
+            sequence.getPrevPageIndex(1, true).should.equal(0);
+            sequence.getPrevPageIndex(4, true).should.equal(2);
+            sequence.getPrevPageIndex(3, true).should.equal(2);
+        });
+    });
+
 });
