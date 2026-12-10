@@ -117,7 +117,10 @@ export class Utils {
   }
 
   static normaliseUrl(url: string): string {
-    url = url.substring(url.indexOf("://"));
+    const protocolIndex = url.indexOf("://");
+    if (protocolIndex !== -1) {
+      url = url.substring(protocolIndex);
+    }
 
     if (url.indexOf("#") !== -1) {
       url = url.split("#")[0];
