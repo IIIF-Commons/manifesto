@@ -116,11 +116,13 @@ export class Utils {
     return type;
   }
 
-  static normaliseUrl(url: string): string {
+  private static stripProtocol(url: string): string {
     const protocolIndex = url.indexOf("://");
-    if (protocolIndex !== -1) {
-      url = url.substring(protocolIndex);
-    }
+    return protocolIndex === -1 ? url : url.substring(protocolIndex);
+  }
+
+  static normaliseUrl(url: string): string {
+    url = Utils.stripProtocol(url);
 
     if (url.indexOf("#") !== -1) {
       url = url.split("#")[0];
@@ -217,21 +219,26 @@ export class Utils {
     );
   }
 
+  private static profileUrlsMatch(profile: string, expected: string): boolean {
+    // Older image profiles identify the level in the URL fragment.
+    return Utils.stripProtocol(profile) === Utils.stripProtocol(expected);
+  }
+
   static isLevel0ImageProfile(profile: ServiceProfile): boolean {
     if (
-      Utils.normalisedUrlsMatch(
+      Utils.profileUrlsMatch(
         profile,
         ServiceProfile.IMAGE_0_COMPLIANCE_LEVEL_0
       ) ||
-      Utils.normalisedUrlsMatch(
+      Utils.profileUrlsMatch(
         profile,
         ServiceProfile.IMAGE_1_COMPLIANCE_LEVEL_0
       ) ||
-      Utils.normalisedUrlsMatch(
+      Utils.profileUrlsMatch(
         profile,
         ServiceProfile.IMAGE_0_CONFORMANCE_LEVEL_0
       ) ||
-      Utils.normalisedUrlsMatch(
+      Utils.profileUrlsMatch(
         profile,
         ServiceProfile.IMAGE_1_CONFORMANCE_LEVEL_0
       ) ||
@@ -251,19 +258,19 @@ export class Utils {
 
   static isLevel1ImageProfile(profile: ServiceProfile): boolean {
     if (
-      Utils.normalisedUrlsMatch(
+      Utils.profileUrlsMatch(
         profile,
         ServiceProfile.IMAGE_0_COMPLIANCE_LEVEL_1
       ) ||
-      Utils.normalisedUrlsMatch(
+      Utils.profileUrlsMatch(
         profile,
         ServiceProfile.IMAGE_1_COMPLIANCE_LEVEL_1
       ) ||
-      Utils.normalisedUrlsMatch(
+      Utils.profileUrlsMatch(
         profile,
         ServiceProfile.IMAGE_0_CONFORMANCE_LEVEL_1
       ) ||
-      Utils.normalisedUrlsMatch(
+      Utils.profileUrlsMatch(
         profile,
         ServiceProfile.IMAGE_1_CONFORMANCE_LEVEL_1
       ) ||
@@ -283,19 +290,19 @@ export class Utils {
 
   static isLevel2ImageProfile(profile: ServiceProfile): boolean {
     if (
-      Utils.normalisedUrlsMatch(
+      Utils.profileUrlsMatch(
         profile,
         ServiceProfile.IMAGE_0_COMPLIANCE_LEVEL_2
       ) ||
-      Utils.normalisedUrlsMatch(
+      Utils.profileUrlsMatch(
         profile,
         ServiceProfile.IMAGE_1_COMPLIANCE_LEVEL_2
       ) ||
-      Utils.normalisedUrlsMatch(
+      Utils.profileUrlsMatch(
         profile,
         ServiceProfile.IMAGE_0_CONFORMANCE_LEVEL_2
       ) ||
-      Utils.normalisedUrlsMatch(
+      Utils.profileUrlsMatch(
         profile,
         ServiceProfile.IMAGE_1_CONFORMANCE_LEVEL_2
       ) ||
