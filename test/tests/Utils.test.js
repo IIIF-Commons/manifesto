@@ -26,6 +26,25 @@ describe('Utils', function() {
             expect(manifest.getServices().length).to.equal(1);
         });
     });
+    describe('image profile levels', function() {
+        function levels(profile) {
+            return [
+                Utils.isLevel0ImageProfile(profile),
+                Utils.isLevel1ImageProfile(profile),
+                Utils.isLevel2ImageProfile(profile)
+            ];
+        }
+
+        it('distinguishes levels in compliance URL fragments', function() {
+            expect(levels(ServiceProfile.IMAGE_0_COMPLIANCE_LEVEL_0)).to.deep.equal([true, false, false]);
+            expect(levels(ServiceProfile.IMAGE_0_COMPLIANCE_LEVEL_1)).to.deep.equal([false, true, false]);
+            expect(levels(ServiceProfile.IMAGE_0_COMPLIANCE_LEVEL_2)).to.deep.equal([false, false, true]);
+        });
+        it('ignores the scheme but keeps the conformance level', function() {
+            const profile = ServiceProfile.IMAGE_1_CONFORMANCE_LEVEL_1.replace('http:', 'https:');
+            expect(levels(profile)).to.deep.equal([false, true, false]);
+        });
+    });
     describe('#normaliseUrl', function() {
         it('normalisesUrls', function () {
             expect(Utils.normaliseUrl('https://foo')).to.equal('://foo');
