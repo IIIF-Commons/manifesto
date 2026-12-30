@@ -30,7 +30,6 @@ export class Canvas extends Resource {
     const rotation: number = 0;
     let quality: string = "default";
     let width: number | undefined = w;
-    const size: string = width + ",";
 
     // if an info.json has been loaded
     if (
@@ -144,6 +143,8 @@ export class Canvas extends Resource {
     if (id && id.endsWith("/")) {
       id = id.substr(0, id.length - 1);
     }
+
+    const size: string = width + ",";
 
     const uri: string = [id, region, size, rotation, quality + ".jpg"].join(
       "/"
