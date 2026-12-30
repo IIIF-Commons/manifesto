@@ -87,6 +87,7 @@ importTest('required-statement', './tests/required-statement');
 // importTest('rhul', './tests/rhul');
 importTest('riksarkivetlarge', './tests/riksarkivetlarge');
 importTest('scroll', './tests/scroll');
+importTest('sctagracilis', './tests/sctagracilis');
 // importTest('static-thumbs', './tests/static-thumbs');
 importTest('start-canvas', './tests/start-canvas');
 importTest('storyofwellcome', './tests/storyofwellcome');

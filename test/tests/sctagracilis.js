@@ -4,14 +4,13 @@ var expect = require('chai').expect;
 var manifesto = require('../../dist-commonjs/');
 var should = require('chai').should();
 var manifests = require('../fixtures/manifests');
-require('./shared');
 
 var manifest;
 
 describe('#loadsSctaGracilis', function() {
     it('loads successfully', function (done) {
         manifesto.loadManifest(manifests.sctagracilis).then(function(data) {
-            manifest = manifesto.create(data);
+            manifest = manifesto.parseManifest(data);
             done();
         });
     });
